@@ -74,13 +74,18 @@ footer a:hover{color:var(--ink)}
 .app p{color:var(--ink-2);font-size:16px;flex:1}.app .row{display:flex;justify-content:space-between;align-items:center}
 .app .go{font-size:14px;font-weight:600;color:var(--accent);opacity:0;transform:translateX(-6px);transition:.2s}.app:hover .go{opacity:1;transform:none}
 .tag{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink-2)}.tag.live{border-color:var(--ink);color:var(--ink)}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+.big{font-size:clamp(34px,5.5vw,68px);font-weight:700;letter-spacing:-.045em;line-height:.98}
+.about-txt p{color:var(--inv-ink-2);font-size:clamp(17px,1.6vw,19px)}.about-txt p+p{margin-top:16px}
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.about,.partners{grid-template-columns:1fr}}
 @media (max-width:640px){.orbit{aspect-ratio:4/5}.app{min-height:0}.app .go{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <nav id="nav"><div class="wrap">
   <a href="#" class="logo" aria-label="Stalus">Stalus</a>
-  <ul><li><a href="#apps">Apps</a></li><li><a href="#como">Como funciona</a></li><li><a href="#porque">Por que Stalus</a></li></ul>
+  <ul><li><a href="#apps">Apps</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#parcerias">Parcerias</a></li></ul>
   <a href="#apps" class="btn btn-dark">Ver apps</a>
 </div></nav>
 
@@ -168,6 +173,28 @@ footer a:hover{color:var(--ink)}
     <div class="pillar reveal"><h3>Mesma experiência</h3><p>Aprendeu um app Stalus, aprendeu todos. Mesmo visual, mesma lógica.</p></div>
     <div class="pillar reveal"><h3>Cresce com a sua loja</h3><p>Comece com um app e adicione outros conforme as vendas crescem.</p></div>
   </div>
+</div></section>
+
+<!-- QUEM SOMOS: edite o texto -->
+<section id="quem-somos" class="inv"><div class="wrap">
+  <div class="about">
+    <div class="reveal"><span class="label">Quem somos</span><h2 class="big">Criamos apps para quem vende na Shopify.</h2></div>
+    <div class="reveal about-txt">
+      <p>A Stalus nasceu para resolver os problemas do dia a dia de quem tem uma loja Shopify. Cada app é pensado para uma tarefa específica e feito para ser simples de usar.</p>
+      <p>Hoje nossos apps estão em lojas de vários países, ajudando lojistas a vender mais com menos trabalho.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="parcerias"><div class="wrap">
+  <div class="head reveal"><div><span class="label">Parcerias</span><h2>Cresça junto com a Stalus.</h2></div>
+  <p>Trabalhamos com quem também ajuda lojistas Shopify a crescer.</p></div>
+  <div class="partners">
+    <div class="pillar reveal"><h3>Agências</h3><p>Indique e implemente os apps Stalus nas lojas dos seus clientes.</p></div>
+    <div class="pillar reveal"><h3>Desenvolvedores</h3><p>Construa integrações e soluções em cima dos nossos apps.</p></div>
+    <div class="pillar reveal"><h3>Plataformas</h3><p>Conecte sua ferramenta ao ecossistema Stalus.</p></div>
+  </div>
+  <div class="reveal" style="margin-top:32px"><a class="btn btn-dark" href="mailto:contato@stalus.com?subject=Parceria%20Stalus">Quero ser parceiro →</a></div>
 </div></section>
 
 <section id="contato" class="cta"><div class="wrap reveal">
