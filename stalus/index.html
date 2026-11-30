@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stalus — Ecossistema de apps</title>
+<meta name="description" content="Stalus: um ecossistema de apps que trabalham juntos. Uma conta, dados conectados, tudo no mesmo lugar." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='20' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  EDITE AQUI O ESSENCIAL                                       ║
+  ║  1. Apps: edite a lista APPS no <script> no fim do arquivo    ║
+  ║  2. Contato: troque o e-mail em data-contact                  ║
+  ║  3. Cores: tokens em :root                                    ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<style>
+:root{
+  --bg:#FFFFFF; --bg-2:#F4F4F2; --ink:#111110; --ink-2:#55554F; --line:#E3E3DF;
+  --inv-bg:#111110; --inv-ink:#F4F4F2; --inv-ink-2:#9A9A93; --inv-line:#2A2A27;
+  --r:18px; --max:1200px; --gut:clamp(16px,4vw,40px);
+  --f:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.logo{font-weight:700;letter-spacing:-.055em;line-height:1}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav .logo{font-size:28px}
+nav ul{display:flex;gap:32px;list-style:none;font-size:15px;color:var(--ink-2)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .15s,background .15s,color .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-dark:hover{background:#2b2b28}
+.btn-line{border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+
+/* HERO */
+.hero{padding:clamp(72px,12vw,150px) 0 clamp(56px,8vw,96px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:block;margin-left:4px}
+.hero h1{font-size:clamp(46px,9vw,128px);font-weight:700;letter-spacing:-.055em;line-height:.92;margin:28px 0 28px;max-width:12ch}
+.hero h1 span{color:var(--ink-2)}
+.hero p{font-size:clamp(18px,2vw,22px);color:var(--ink-2);max-width:40ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+
+/* ORBIT VISUAL */
+.orbit{margin-top:clamp(56px,8vw,96px);border-radius:calc(var(--r) + 6px);background:var(--bg-2);aspect-ratio:16/7;position:relative;overflow:hidden;display:grid;place-items:center}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.orbit .core{position:relative;z-index:2;background:var(--ink);color:var(--bg);border-radius:24px;padding:18px 26px;font-size:clamp(26px,4vw,44px);box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}
+.chip{position:absolute;z-index:2;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+.chip b{width:22px;height:22px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}}
+
+/* SECTIONS */
+section{padding:clamp(72px,10vw,128px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head h2{font-size:clamp(34px,5.5vw,68px);font-weight:700;letter-spacing:-.045em;line-height:.98;max-width:16ch}
+.head p{color:var(--ink-2);max-width:38ch}
+.label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:16px;display:block}
+
+/* APPS */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.app{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:14px;min-height:260px;transition:background .2s}
+.app:hover{background:var(--bg-2)}
+.app .ic{width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:-.04em}
+.app h3{font-size:24px;font-weight:700;letter-spacing:-.03em;margin-top:8px}
+.app h3 small{font-weight:500;color:var(--ink-2)}
+.app p{color:var(--ink-2);font-size:16px;flex:1}
+.app .tag{align-self:flex-start;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
+.app .tag.live{border-color:var(--ink);color:var(--ink)}
+
+/* HOW (inverted) */
+.inv{background:var(--inv-bg);color:var(--inv-ink)}
+.inv .label,.inv .head p{color:var(--inv-ink-2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border-top:1px solid var(--inv-line);padding-top:24px}
+.step .n{font-size:14px;color:var(--inv-ink-2);font-variant-numeric:tabular-nums}
+.step h3{font-size:26px;letter-spacing:-.03em;margin:14px 0 10px;font-weight:700}
+.step p{color:var(--inv-ink-2)}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pillar{background:var(--bg-2);border-radius:var(--r);padding:clamp(28px,4vw,44px)}
+.pillar h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;font-weight:700;margin-bottom:10px}
+.pillar p{color:var(--ink-2);max-width:42ch}
+
+/* CTA */
+.cta{text-align:center}
+.cta .logo{font-size:clamp(72px,16vw,220px);display:block;margin-bottom:24px}
+.cta p{color:var(--ink-2);font-size:clamp(18px,2vw,22px);margin-bottom:32px}
+.cta form{display:flex;gap:8px;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta input{flex:1;min-width:220px;height:48px;border-radius:999px;border:1px solid var(--line);padding:0 20px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);outline:none}
+.cta input:focus{border-color:var(--ink)}
+.cta .btn{height:48px}
+.ok{margin-top:16px;font-size:15px;color:var(--ink-2);min-height:22px}
+
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .logo{font-size:22px;color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .apps,.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  nav ul{display:none}
+  .apps,.steps,.pillars{grid-template-columns:1fr}
+  .orbit{aspect-ratio:4/5}
+  .app{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Stalus">Stalus</a>
+    <ul>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#porque">Por que Stalus</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-dark">Começar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i>Ecossistema de apps</span>
+    <h1>Todos os seus apps. <span>Uma só conta.</span></h1>
+    <p>Stalus reúne ferramentas que conversam entre si. Você entra uma vez e tudo funciona junto.</p>
+    <div class="ctas">
+      <a href="#apps" class="btn btn-dark">Ver os apps →</a>
+      <a href="#como" class="btn btn-line">Como funciona</a>
+    </div>
+
+    <div class="orbit" id="orbit" aria-hidden="true">
+      <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="currentColor" style="color:var(--line)" stroke-width="1.5">
+          <ellipse cx="800" cy="350" rx="260" ry="150"/>
+          <ellipse cx="800" cy="350" rx="480" ry="260"/>
+          <ellipse cx="800" cy="350" rx="700" ry="380" stroke-dasharray="4 8"/>
+        </g>
+      </svg>
+      <div class="core logo">Stalus</div>
+    </div>
+  </div>
+</header>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="label">Apps</span><h2>Cada app resolve uma coisa. Juntos, resolvem tudo.</h2></div>
+      <p>Use um, use todos. Cada app novo já chega conectado ao que você usa.</p>
+    </div>
+    <div class="apps" id="appGrid"></div>
+  </div>
+</section>
+
+<section id="como" class="inv">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="label">Como funciona</span><h2>Simples desde o primeiro acesso.</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Crie sua conta</h3><p>Um login para todo o ecossistema. Sem cadastro repetido.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Ative os apps</h3><p>Escolha o que precisa hoje. Adicione mais quando quiser.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Tudo conectado</h3><p>Os dados circulam entre os apps sozinhos. Você só trabalha.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="label">Por que Stalus</span><h2>Menos abas. Mais resultado.</h2></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><h3>Uma conta</h3><p>Um acesso, uma cobrança e um painel para tudo.</p></div>
+      <div class="pillar reveal"><h3>Dados conectados</h3><p>Um cliente cadastrado em um app aparece em todos.</p></div>
+      <div class="pillar reveal"><h3>Mesma experiência</h3><p>Aprendeu um app, aprendeu todos. Mesmo visual, mesma lógica.</p></div>
+      <div class="pillar reveal"><h3>Cresce com você</h3><p>Comece pequeno e ative novos apps conforme o negócio cresce.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="cta">
+  <div class="wrap reveal">
+    <span class="logo">Stalus</span>
+    <p>Quer ser avisado dos próximos lançamentos?</p>
+    <form id="lead" data-contact="contato@stalus.com">
+      <input type="email" required placeholder="seu@email.com" aria-label="E-mail">
+      <button class="btn btn-dark" type="submit">Quero acesso</button>
+    </form>
+    <div class="ok" id="ok" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Stalus</span>
+    <span>© <span id="y"></span> Stalus. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI: lista de apps do ecossistema =====
+   status: "live" (disponível) ou "soon" (em breve) */
+const APPS = [
+  { name:"Vendas",      desc:"Pedidos, propostas e funil comercial num só lugar.", status:"live" },
+  { name:"Finanças",    desc:"Contas a pagar e receber, fluxo de caixa e cobranças.", status:"live" },
+  { name:"Estoque",     desc:"Produtos, entradas e saídas sempre atualizados.", status:"live" },
+  { name:"Atendimento", desc:"Conversas com clientes centralizadas e organizadas.", status:"soon" },
+  { name:"Agenda",      desc:"Compromissos, reservas e lembretes automáticos.", status:"soon" },
+  { name:"Insights",    desc:"Os números de todos os apps num painel só.", status:"soon" },
+];
+
+const grid = document.getElementById('appGrid');
+grid.innerHTML = APPS.map(a => `
+  <article class="app reveal">
+    <div class="ic">${a.name[0]}</div>
+    <h3><small>Stalus</small> ${a.name}</h3>
+    <p>${a.desc}</p>
+    <span class="tag ${a.status==='live'?'live':''}">${a.status==='live'?'Disponível':'Em breve'}</span>
+  </article>`).join('');
+
+/* chips orbitando o núcleo */
+const orbit = document.getElementById('orbit');
+const pos = [[22,22],[76,18],[82,62],[64,84],[24,78],[17,50]];
+APPS.slice(0,6).forEach((a,i)=>{
+  const c=document.createElement('div'); c.className='chip';
+  c.style.left=pos[i][0]+'%'; c.style.top=pos[i][1]+'%';
+  c.style.translate='-50% -50%'; c.style.animationDelay=(i*.7)+'s';
+  c.innerHTML=`<b>${a.name[0]}</b>${a.name}`;
+  orbit.appendChild(c);
+});
+
+/* nav border on scroll */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* lead form -> abre e-mail */
+document.getElementById('lead').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target, mail=f.querySelector('input').value;
+  location.href=`mailto:${f.dataset.contact}?subject=Quero acesso ao Stalus&body=Meu e-mail: ${encodeURIComponent(mail)}`;
+  document.getElementById('ok').textContent='Obrigado! Vamos te avisar.';
+  f.reset();
+});
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
